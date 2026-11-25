@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_f176e"]
+
+[resource]
+script = ExtResource("1_f176e")
+id = &"pipe"
+display_name = "Metal Pipe"
+damage = 2
+knockback = 220.0
+reach = 36.0
+sound_path = "res://assets/audio/sfx/pipe.wav"
+sprite_path = "res://assets/weapons/pipe.png"
+muzzle_offset = 27.0

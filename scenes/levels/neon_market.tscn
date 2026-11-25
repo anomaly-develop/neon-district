@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/neon_market.gd" id="1_mission"]
+[ext_resource type="TileSet" path="res://resources/tilesets/iso_tileset.tres" id="2_tileset"]
+[ext_resource type="Script" path="res://scripts/world/follow_camera.gd" id="3_camera"]
+[ext_resource type="PackedScene" path="res://scenes/effects/rain.tscn" id="4_rain"]
+[ext_resource type="Script" path="res://scripts/scoring/score_system.gd" id="5_score"]
+[ext_resource type="Resource" path="res://resources/scoring/score_config.tres" id="6_config"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
+
+[node name="NeonMarket" type="Node2D"]
+script = ExtResource("1_mission")
+ascii_rows = PackedStringArray("############################", "#P.K..,...#.........#.....E#", "#.#######.#..#####..#.####.#", "#.#.....#.#..#...#..#.#....#", "#.#.1...#.#..#.2.#..#.#3.S.#", "#.#.....#.#..#...#..#.#....#", "#.#######.#..#####..#.####.#", "#.........#....J....#......#", "#..c...b..D....t....D......#", "#.........#....1....#......#", "#.#######.#..#####..#.####.#", "#.#..4..#.#..#...#..#.#....#", "#.#..X..#.#..#.5.#..#.#..K.#", "#.#######.#..#...#..#.####.#", "#.........#..#####..#......#", "#..s...v..#....G....#..c..H#", "#.........#.........#..2...#", "############################")
+
+[node name="NightTint" type="CanvasModulate" parent="."]
+color = Color(0.52, 0.58, 0.8, 1)
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="FloorLayer" type="TileMapLayer" parent="World"]
+z_index = -5
+tile_set = ExtResource("2_tileset")
+
+[node name="WallLayer" type="TileMapLayer" parent="World"]
+y_sort_enabled = true
+tile_set = ExtResource("2_tileset")
+
+[node name="Props" type="Node2D" parent="World"]
+y_sort_enabled = true
+
+[node name="Actors" type="Node2D" parent="World"]
+y_sort_enabled = true
+
+[node name="Camera" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+script = ExtResource("3_camera")
+
+[node name="Rain" parent="Camera" instance=ExtResource("4_rain")]
+
+[node name="ScoreSystem" type="Node" parent="."]
+script = ExtResource("5_score")
+config = ExtResource("6_config")
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]

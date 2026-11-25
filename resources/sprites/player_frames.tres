@@ -1,0 +1,84 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/player/player_sheet.png" id="1_v86qc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybtn5"]
+atlas = ExtResource("1_v86qc")
+region = Rect2(144, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hs6y4"]
+atlas = ExtResource("1_v86qc")
+region = Rect2(168, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lgo8"]
+atlas = ExtResource("1_v86qc")
+region = Rect2(192, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62sa5"]
+atlas = ExtResource("1_v86qc")
+region = Rect2(0, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_byr1k"]
+atlas = ExtResource("1_v86qc")
+region = Rect2(24, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dxte"]
+atlas = ExtResource("1_v86qc")
+region = Rect2(48, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mc71h"]
+atlas = ExtResource("1_v86qc")
+region = Rect2(72, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c22q8"]
+atlas = ExtResource("1_v86qc")
+region = Rect2(96, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0uge"]
+atlas = ExtResource("1_v86qc")
+region = Rect2(120, 0, 24, 40)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybtn5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hs6y4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7lgo8")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62sa5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_byr1k")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dxte")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mc71h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c22q8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0uge")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 9.0
+}]

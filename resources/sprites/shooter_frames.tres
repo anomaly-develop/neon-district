@@ -1,0 +1,84 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/shooter/shooter_sheet.png" id="1_ioe46"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vo15j"]
+atlas = ExtResource("1_ioe46")
+region = Rect2(144, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shqor"]
+atlas = ExtResource("1_ioe46")
+region = Rect2(168, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wk601"]
+atlas = ExtResource("1_ioe46")
+region = Rect2(192, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtldq"]
+atlas = ExtResource("1_ioe46")
+region = Rect2(0, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epdbp"]
+atlas = ExtResource("1_ioe46")
+region = Rect2(24, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0cfkx"]
+atlas = ExtResource("1_ioe46")
+region = Rect2(48, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_re1gw"]
+atlas = ExtResource("1_ioe46")
+region = Rect2(72, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oovfe"]
+atlas = ExtResource("1_ioe46")
+region = Rect2(96, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_getc4"]
+atlas = ExtResource("1_ioe46")
+region = Rect2(120, 0, 24, 40)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vo15j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shqor")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wk601")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtldq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epdbp")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0cfkx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_re1gw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oovfe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_getc4")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 9.0
+}]

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_l4yx2"]
+
+[resource]
+script = ExtResource("1_l4yx2")
+id = &"axe"
+display_name = "Axe"
+damage = 3
+knockback = 300.0
+reach = 40.0
+sound_path = "res://assets/audio/sfx/axe.wav"
+sprite_path = "res://assets/weapons/axe.png"
+muzzle_offset = 27.0
+fire_rate = 1.2

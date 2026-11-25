@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="1_3bqxy"]
+
+[resource]
+script = ExtResource("1_3bqxy")
+id = &"aggressive"
+display_name = "Aggressor"
+max_health = 4
+knockback_resistance = 1.2
+move_speed = 112.0
+chase_speed = 168.0
+patrol_wait = 0.8
+vision_range = 260.0
+vision_angle_deg = 120.0
+reaction_time = 0.16
+search_time = 4.5
+weapon_id = &"bat"
+attack_range = 46.0
+preferred_distance = 30.0
+extra_spread = 0.0

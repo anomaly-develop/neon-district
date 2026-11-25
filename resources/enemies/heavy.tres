@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="1_e1nil"]
+
+[resource]
+script = ExtResource("1_e1nil")
+id = &"heavy"
+display_name = "Heavy"
+max_health = 7
+knockback_resistance = 2.0
+move_speed = 70.0
+chase_speed = 100.0
+patrol_wait = 1.8
+vision_range = 220.0
+vision_angle_deg = 95.0
+hearing_range = 380.0
+reaction_time = 0.45
+search_time = 3.0
+weapon_id = &"shotgun"
+attack_range = 170.0
+preferred_distance = 110.0
+extra_spread = 6.0
+sprite_scale = 1.12

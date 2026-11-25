@@ -1,0 +1,146 @@
+# NEON DISTRICT
+
+An isometric cyberpunk arcade shooter built with **Godot 4.7.2** and GDScript.
+One mission, one night market, one way out — fast, lethal, and scored like an
+arcade cabinet.
+
+Current state: **263 automated checks, 0 failures**, clean boot. The Windows
+executable is configured but **not built** — see [Release status](#release-status).
+
+## Play it
+
+```
+godot --path .
+```
+
+`scenes/main/main.tscn` boots the game root: title screen → mission briefing →
+NEON MARKET.
+
+| Input | Action |
+| --- | --- |
+| WASD / arrows | move (screen-space, normalised diagonals) |
+| Mouse | aim |
+| Left mouse | attack (shoot or swing) |
+| Right mouse | throw the current weapon |
+| Space | punch (works while holding a gun) |
+| R | reload |
+| G | drop weapon |
+| Q / wheel | holster or draw |
+| E | open a nearby door |
+| Esc | pause |
+| F5 | restart the mission |
+
+Reach the exit to finish. Two or three hits kill you; one good swing kills them.
+
+## Systems
+
+- **Player** — `CharacterBody2D`, acceleration ramp (full speed ~0.1 s), mouse
+  aim, 3 HP, 0.65 s invulnerability, death and quick retry.
+- **Combat** — 10 weapons plus fists, all numbers in generated `WeaponData`
+  resources. One `WeaponHandler` serves player and AI: cooldown, ammo, reload,
+  melee sweep, hitscan bullets, drop, throw, holster. Bullets raycast per frame so
+  they cannot tunnel; melee rejects hits through wall corners.
+- **Enemies** — five archetypes over a nine-state FSM, cone vision with wall
+  occlusion, gunshot hearing, patrols, last-known-position search, reload, local
+  separation. Navigation is `AStarGrid2D` over walkable cells, so a path cannot
+  contain a wall cell.
+- **Mission** — ASCII-authored 28×18 level: 209 walls, 272 floor/prop cells,
+  7 enemies, 6 weapons, 2 doors, 1 exit. Doors gate progression and rebuild the
+  navigation grid when opened.
+- **Presentation** — night colour grade, neon sign lights, camera-following rain,
+  muzzle flashes, impact sparks, blood, recoil-scaled screen shake, generated
+  music and ambience.
+- **Scoring** — kills, melee and multi-kill bonuses, combo multiplier, time,
+  accuracy and no-damage bonuses, D→S ranks, top-five persistence.
+- **UI** — title screen, briefing, HUD, pause, settings, credits, animated
+  results with retry.
+
+## Project layout
+
+```
+assets/            generated art and audio (PNG, WAV, JSON manifests)
+documentation/     architecture, asset spec, phase reports 01-10
+release/           README.txt, LICENSES.txt, export target (exe pending)
+resources/         TileSet, weapon/enemy/score resources, sprite frames, bus layout
+scenes/            main, levels, player, enemies, weapons, projectiles, effects, ui
+scripts/           core, player, weapons, combat, enemy, levels, world, effects, ui, scoring
+tools/             asset generators, resource builders, smoke test, benchmark
+```
+
+## Asset pipeline
+
+All art and audio is generated, so nothing depends on an external pack and every
+asset can be rebuilt from source:
+
+```
+python tools/generate_placeholder_art.py    # tiles and props
+python tools/generate_character_art.py      # six character sheets
+python tools/generate_combat_assets.py      # weapon sprites, weapon/impact audio, effects
+python tools/generate_audio_extras.py       # music, ambience, footsteps, UI, alert
+python tools/generate_icon.py               # application icon
+```
+
+Then the Godot-side builders:
+
+```
+godot --headless --path . --import
+godot --headless --path . --script tools/build_tileset.gd
+godot --headless --path . --script tools/build_sprite_frames.gd
+godot --headless --path . --script tools/build_weapons.gd
+godot --headless --path . --script tools/build_enemies.gd
+```
+
+`tools/setup_project.gd` writes input actions, audio buses, physics layer names,
+autoloads and application metadata into `project.godot`.
+
+## Tests
+
+```
+godot --headless --path . res://tools/smoke_test.tscn --quit-after 9000
+```
+
+Exit code 0 on pass, 1 on failure. **263 checks** cover: input map, audio buses,
+event bus, isometric maths against the engine, level construction, wall collision,
+player movement/aim/health/death, every weapon resource and the full combat loop,
+all enemy archetypes, navigation invariants, perception and hearing, enemy
+separation, the mission's cast and door/exit flow, settings persistence including
+corruption, UI construction, HUD layout at a narrow viewport, and the
+menu → mission → pause flow.
+
+Logic benchmark (not a frame-rate claim):
+
+```
+godot --headless --path . res://tools/benchmark.tscn --quit-after 1200
+```
+
+## Documentation
+
+- [Technical architecture](documentation/technical-architecture.md)
+- [Asset specification](documentation/asset-spec.md)
+- Phase reports: [01](documentation/phase-01-report.md) ·
+  [02](documentation/phase-02-report.md) · [03](documentation/phase-03-report.md) ·
+  [04](documentation/phase-04-report.md) · [05](documentation/phase-05-report.md) ·
+  [06](documentation/phase-06-report.md) · [07](documentation/phase-07-report.md) ·
+  [08](documentation/phase-08-report.md) · [09](documentation/phase-09-report.md) ·
+  [10](documentation/phase-10-report.md)
+
+## Release status
+
+`export_presets.cfg` defines a Windows Desktop preset (x86_64, embedded PCK,
+generated icon, `release/NEON_DISTRICT.exe`). Resource packaging is verified —
+`--export-pack` produces a 0.46 MB pack containing every scene, audio file and
+resource.
+
+The executable itself is **not built**: the Godot export templates for 4.7.2 are
+not installed on this machine, and the 1.28 GB template download measured at
+~111 KB/s. Exact installation steps are in
+[phase-10-report.md](documentation/phase-10-report.md#manual-steps-to-finish-the-build).
+
+## Known limitations
+
+- One mission; no level select, mid-run save, or "Continue" entry.
+- Art and audio are procedural placeholders intended for a production pass.
+- Enemies separate locally but do not coordinate as a squad.
+- Leaderboard is global, not per mission.
+- No gamepad support.
+- Interactive and GPU performance testing has not been performed.

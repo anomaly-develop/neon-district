@@ -1,0 +1,172 @@
+{
+  "characters": {
+    "player": {
+      "sheet": "assets/characters/player/player_sheet.png",
+      "frame_size": [
+        24,
+        40
+      ],
+      "feet": [
+        12,
+        38
+      ],
+      "animations": {
+        "idle": {
+          "start": 0,
+          "count": 2,
+          "loop": true
+        },
+        "walk": {
+          "start": 2,
+          "count": 4,
+          "loop": true
+        },
+        "death": {
+          "start": 6,
+          "count": 3,
+          "loop": false
+        }
+      }
+    },
+    "guard": {
+      "sheet": "assets/characters/guard/guard_sheet.png",
+      "frame_size": [
+        24,
+        40
+      ],
+      "feet": [
+        12,
+        38
+      ],
+      "animations": {
+        "idle": {
+          "start": 0,
+          "count": 2,
+          "loop": true
+        },
+        "walk": {
+          "start": 2,
+          "count": 4,
+          "loop": true
+        },
+        "death": {
+          "start": 6,
+          "count": 3,
+          "loop": false
+        }
+      }
+    },
+    "shooter": {
+      "sheet": "assets/characters/shooter/shooter_sheet.png",
+      "frame_size": [
+        24,
+        40
+      ],
+      "feet": [
+        12,
+        38
+      ],
+      "animations": {
+        "idle": {
+          "start": 0,
+          "count": 2,
+          "loop": true
+        },
+        "walk": {
+          "start": 2,
+          "count": 4,
+          "loop": true
+        },
+        "death": {
+          "start": 6,
+          "count": 3,
+          "loop": false
+        }
+      }
+    },
+    "heavy": {
+      "sheet": "assets/characters/heavy/heavy_sheet.png",
+      "frame_size": [
+        24,
+        40
+      ],
+      "feet": [
+        12,
+        38
+      ],
+      "animations": {
+        "idle": {
+          "start": 0,
+          "count": 2,
+          "loop": true
+        },
+        "walk": {
+          "start": 2,
+          "count": 4,
+          "loop": true
+        },
+        "death": {
+          "start": 6,
+          "count": 3,
+          "loop": false
+        }
+      }
+    },
+    "aggressive": {
+      "sheet": "assets/characters/aggressive/aggressive_sheet.png",
+      "frame_size": [
+        24,
+        40
+      ],
+      "feet": [
+        12,
+        38
+      ],
+      "animations": {
+        "idle": {
+          "start": 0,
+          "count": 2,
+          "loop": true
+        },
+        "walk": {
+          "start": 2,
+          "count": 4,
+          "loop": true
+        },
+        "death": {
+          "start": 6,
+          "count": 3,
+          "loop": false
+        }
+      }
+    },
+    "elite": {
+      "sheet": "assets/characters/elite/elite_sheet.png",
+      "frame_size": [
+        24,
+        40
+      ],
+      "feet": [
+        12,
+        38
+      ],
+      "animations": {
+        "idle": {
+          "start": 0,
+          "count": 2,
+          "loop": true
+        },
+        "walk": {
+          "start": 2,
+          "count": 4,
+          "loop": true
+        },
+        "death": {
+          "start": 6,
+          "count": 3,
+          "loop": false
+        }
+      }
+    }
+  }
+}

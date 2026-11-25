@@ -1,0 +1,54 @@
+{
+  "weapons": {
+    "knife": {
+      "sprite": "assets/weapons/knife.png",
+      "sound": "assets/audio/sfx/knife.wav",
+      "sprite_width": 30
+    },
+    "katana": {
+      "sprite": "assets/weapons/katana.png",
+      "sound": "assets/audio/sfx/katana.wav",
+      "sprite_width": 30
+    },
+    "bat": {
+      "sprite": "assets/weapons/bat.png",
+      "sound": "assets/audio/sfx/bat.wav",
+      "sprite_width": 30
+    },
+    "pipe": {
+      "sprite": "assets/weapons/pipe.png",
+      "sound": "assets/audio/sfx/pipe.wav",
+      "sprite_width": 30
+    },
+    "axe": {
+      "sprite": "assets/weapons/axe.png",
+      "sound": "assets/audio/sfx/axe.wav",
+      "sprite_width": 30
+    },
+    "pistol": {
+      "sprite": "assets/weapons/pistol.png",
+      "sound": "assets/audio/sfx/pistol.wav",
+      "sprite_width": 30
+    },
+    "revolver": {
+      "sprite": "assets/weapons/revolver.png",
+      "sound": "assets/audio/sfx/revolver.wav",
+      "sprite_width": 30
+    },
+    "shotgun": {
+      "sprite": "assets/weapons/shotgun.png",
+      "sound": "assets/audio/sfx/shotgun.wav",
+      "sprite_width": 30
+    },
+    "smg": {
+      "sprite": "assets/weapons/smg.png",
+      "sound": "assets/audio/sfx/smg.wav",
+      "sprite_width": 30
+    },
+    "rifle": {
+      "sprite": "assets/weapons/rifle.png",
+      "sound": "assets/audio/sfx/rifle.wav",
+      "sprite_width": 30
+    }
+  }
+}

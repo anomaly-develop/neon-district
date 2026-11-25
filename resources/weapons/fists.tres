@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_p6kry"]
+
+[resource]
+script = ExtResource("1_p6kry")
+id = &"fists"
+display_name = "Fists"
+knockback = 90.0
+reach = 28.0
+sound_path = "res://assets/audio/sfx/fists.wav"
+fire_rate = 2.2

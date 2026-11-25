@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_pjo7t"]
+
+[resource]
+script = ExtResource("1_pjo7t")
+id = &"revolver"
+display_name = "Revolver"
+kind = 1
+damage = 4
+knockback = 180.0
+reach = 620.0
+sound_path = "res://assets/audio/sfx/revolver.wav"
+ammo_capacity = 6
+spread_degrees = 1.5
+reload_time = 1.6
+bullet_speed = 1200.0
+recoil = 4.0
+sprite_path = "res://assets/weapons/revolver.png"
+muzzle_offset = 27.0
+fire_rate = 2.2

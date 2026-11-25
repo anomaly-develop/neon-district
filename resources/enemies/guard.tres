@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="1_j4g4h"]
+
+[resource]
+script = ExtResource("1_j4g4h")
+id = &"guard"
+display_name = "Guard"
+move_speed = 92.0
+chase_speed = 132.0
+patrol_wait = 1.4
+vision_angle_deg = 100.0
+reaction_time = 0.34
+extra_spread = 6.0

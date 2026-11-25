@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_v4xi8"]
+
+[resource]
+script = ExtResource("1_v4xi8")
+id = &"shotgun"
+display_name = "Shotgun"
+kind = 1
+knockback = 200.0
+reach = 300.0
+sound_path = "res://assets/audio/sfx/shotgun.wav"
+ammo_capacity = 6
+pellets = 7
+spread_degrees = 9.0
+reload_time = 2.0
+bullet_speed = 900.0
+recoil = 6.0
+sprite_path = "res://assets/weapons/shotgun.png"
+muzzle_offset = 27.0
+fire_rate = 1.1

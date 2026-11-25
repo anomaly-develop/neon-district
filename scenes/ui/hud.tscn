@@ -1,0 +1,181 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 460.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 0.24, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "NEON MARKET"
+
+[node name="Objective" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 18.0
+offset_right = 320.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.21, 0.9, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "REACH THE EXIT"
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 52.0
+offset_right = 460.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.62, 0.82, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 30
+text = "SCORE 0"
+
+[node name="Combo" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 92.0
+offset_right = 460.0
+offset_bottom = 124.0
+theme_override_colors/font_color = Color(1, 0.4, 0.75, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = ""
+
+[node name="Kills" type="Label" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = 48.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.62, 0.82, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "KILLS 0"
+horizontal_alignment = 2
+
+[node name="Timer" type="Label" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 52.0
+offset_right = -24.0
+offset_bottom = 92.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.21, 0.9, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 28
+text = "00:00"
+horizontal_alignment = 2
+
+[node name="Status" type="Label" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -80.0
+offset_right = 900.0
+offset_bottom = -48.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.62, 0.82, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "HP 3/3    FISTS"
+
+[node name="Hint" type="Label" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -44.0
+offset_right = 1500.0
+offset_bottom = -18.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.45, 0.55, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+text = "WASD move · LMB attack · RMB throw · R reload · G drop · Q holster · E open · Esc pause"
+
+[node name="DamageFlash" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.85, 0.1, 0.2, 0)
+
+[node name="Results" type="ColorRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.03, 0.08, 0.86)
+
+[node name="Center" type="CenterContainer" parent="Results"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="VBoxContainer" parent="Results/Center"]
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Results/Center/Panel"]
+theme_override_colors/font_color = Color(0.25, 0.95, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "MISSION COMPLETE"
+horizontal_alignment = 1
+
+[node name="Rank" type="Label" parent="Results/Center/Panel"]
+theme_override_colors/font_color = Color(1, 0.35, 0.75, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 108
+text = "S"
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="Results/Center/Panel"]
+theme_override_colors/font_color = Color(0.85, 0.95, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 38
+text = "SCORE 0"
+horizontal_alignment = 1
+
+[node name="Detail" type="Label" parent="Results/Center/Panel"]
+theme_override_colors/font_color = Color(0.62, 0.82, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "TIME      00:00
+KILLS     0
+ACCURACY  0%
+DAMAGE    0
+BONUSES   0"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Results/Center/Panel"]
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Retry" type="Button" parent="Results/Center/Panel/Buttons"]
+custom_minimum_size = Vector2(200, 52)
+theme_override_font_sizes/font_size = 22
+text = "RETRY"
+
+[node name="Menu" type="Button" parent="Results/Center/Panel/Buttons"]
+custom_minimum_size = Vector2(200, 52)
+theme_override_font_sizes/font_size = 22
+text = "MAIN MENU"

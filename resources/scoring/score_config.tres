@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ScoreConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+kill_base = 100
+melee_kill_bonus = 75
+multikill_window = 2.5
+multikill_bonus = 50
+combo_step = 0.25
+combo_max = 5.0
+combo_window = 3.0
+time_par_seconds = 180.0
+time_bonus_per_second = 5
+accuracy_bonus = 500
+no_damage_bonus = 750
+rank_names = PackedStringArray("D", "C", "B", "A", "S")
+rank_thresholds = PackedInt32Array(0, 3000, 6000, 9000, 12000)

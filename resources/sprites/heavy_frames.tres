@@ -1,0 +1,84 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/heavy/heavy_sheet.png" id="1_mya76"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wf5ux"]
+atlas = ExtResource("1_mya76")
+region = Rect2(144, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vme7o"]
+atlas = ExtResource("1_mya76")
+region = Rect2(168, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmk12"]
+atlas = ExtResource("1_mya76")
+region = Rect2(192, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uk3f6"]
+atlas = ExtResource("1_mya76")
+region = Rect2(0, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbbvd"]
+atlas = ExtResource("1_mya76")
+region = Rect2(24, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yfw4e"]
+atlas = ExtResource("1_mya76")
+region = Rect2(48, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ipbx"]
+atlas = ExtResource("1_mya76")
+region = Rect2(72, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlxhj"]
+atlas = ExtResource("1_mya76")
+region = Rect2(96, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldyps"]
+atlas = ExtResource("1_mya76")
+region = Rect2(120, 0, 24, 40)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wf5ux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vme7o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmk12")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uk3f6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbbvd")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yfw4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ipbx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlxhj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldyps")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 9.0
+}]

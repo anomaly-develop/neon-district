@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_yxm1h"]
+
+[resource]
+script = ExtResource("1_yxm1h")
+id = &"smg"
+display_name = "SMG"
+kind = 1
+knockback = 60.0
+reach = 420.0
+sound_path = "res://assets/audio/sfx/smg.wav"
+ammo_capacity = 30
+spread_degrees = 5.0
+reload_time = 1.6
+recoil = 1.5
+sprite_path = "res://assets/weapons/smg.png"
+muzzle_offset = 27.0
+fire_rate = 11.0

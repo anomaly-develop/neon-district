@@ -1,0 +1,96 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/floor_concrete_a.png" id="1_nvhbi"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/floor_concrete_b.png" id="2_y18vg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/floor_paving.png" id="3_7mtko"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/floor_wet.png" id="4_n6x4u"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/floor_neon.png" id="5_plejk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/floor_drain.png" id="6_sdub3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/wall_block.png" id="7_dtew6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/wall_neon.png" id="8_yejnm"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/wall_window.png" id="9_56uwo"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/wall_tall.png" id="10_i3fbw"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hkjj6"]
+resource_name = "floor_concrete_a"
+texture = ExtResource("1_nvhbi")
+texture_region_size = Vector2i(64, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4m1if"]
+resource_name = "floor_concrete_b"
+texture = ExtResource("2_y18vg")
+texture_region_size = Vector2i(64, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0ackf"]
+resource_name = "floor_paving"
+texture = ExtResource("3_7mtko")
+texture_region_size = Vector2i(64, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v7n8f"]
+resource_name = "floor_wet"
+texture = ExtResource("4_n6x4u")
+texture_region_size = Vector2i(64, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_13t1g"]
+resource_name = "floor_neon"
+texture = ExtResource("5_plejk")
+texture_region_size = Vector2i(64, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e0qq5"]
+resource_name = "floor_drain"
+texture = ExtResource("6_sdub3")
+texture_region_size = Vector2i(64, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i2hye"]
+resource_name = "wall_block"
+texture = ExtResource("7_dtew6")
+texture_region_size = Vector2i(64, 96)
+0:0/0 = 0
+0:0/0/y_sort_origin = 16
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 0, -16, 32, 0, 0, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4xkbg"]
+resource_name = "wall_neon"
+texture = ExtResource("8_yejnm")
+texture_region_size = Vector2i(64, 96)
+0:0/0 = 0
+0:0/0/y_sort_origin = 16
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 0, -16, 32, 0, 0, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ou5bg"]
+resource_name = "wall_window"
+texture = ExtResource("9_56uwo")
+texture_region_size = Vector2i(64, 96)
+0:0/0 = 0
+0:0/0/y_sort_origin = 16
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 0, -16, 32, 0, 0, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_muak4"]
+resource_name = "wall_tall"
+texture = ExtResource("10_i3fbw")
+texture_region_size = Vector2i(64, 144)
+0:0/0 = 0
+0:0/0/y_sort_origin = 16
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 0, -16, 32, 0, 0, 16)
+
+[resource]
+tile_shape = 1
+tile_layout = 5
+tile_size = Vector2i(64, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_hkjj6")
+sources/1 = SubResource("TileSetAtlasSource_4m1if")
+sources/2 = SubResource("TileSetAtlasSource_0ackf")
+sources/3 = SubResource("TileSetAtlasSource_v7n8f")
+sources/4 = SubResource("TileSetAtlasSource_13t1g")
+sources/5 = SubResource("TileSetAtlasSource_e0qq5")
+sources/6 = SubResource("TileSetAtlasSource_i2hye")
+sources/7 = SubResource("TileSetAtlasSource_4xkbg")
+sources/8 = SubResource("TileSetAtlasSource_ou5bg")
+sources/9 = SubResource("TileSetAtlasSource_muak4")

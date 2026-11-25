@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="1_pwv6o"]
+
+[resource]
+script = ExtResource("1_pwv6o")
+id = &"shooter"
+display_name = "Shooter"
+move_speed = 88.0
+chase_speed = 126.0
+patrol_wait = 1.0
+vision_range = 300.0
+hearing_range = 460.0
+reaction_time = 0.26
+search_time = 4.0
+weapon_id = &"smg"
+attack_range = 260.0
+preferred_distance = 190.0
+retreats = true
+extra_spread = 7.0

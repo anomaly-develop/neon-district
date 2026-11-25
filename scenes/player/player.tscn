@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/player_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scripts/weapons/weapon_handler.gd" id="3_handler"]
+[ext_resource type="Texture2D" path="res://assets/effects/light_radial.png" id="4_shadow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 10.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_player")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+offset = Vector2(0, -18)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, 3)
+scale = Vector2(0.34, 0.2)
+modulate = Color(0, 0, 0, 0.45)
+texture = ExtResource("4_shadow")
+
+[node name="WeaponPivot" type="Node2D" parent="."]
+position = Vector2(0, -7)
+
+[node name="WeaponVisual" type="Node2D" parent="WeaponPivot"]
+
+[node name="WeaponHandler" type="Node2D" parent="WeaponPivot/WeaponVisual"]
+script = ExtResource("3_handler")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")

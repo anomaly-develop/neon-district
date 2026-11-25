@@ -1,0 +1,19 @@
+# Godot 4 import cache. Regenerated on open; committing it bloats the repo and
+# causes conflicts between machines.
+.godot/
+
+# Exported builds: binaries do not belong in git history.
+release/*.exe
+release/*.pck
+release/*.zip
+release/*.7z
+
+# Export signing credentials must never be committed.
+export_credentials.cfg
+
+# OS and editor clutter.
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.log

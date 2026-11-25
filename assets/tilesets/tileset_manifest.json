@@ -1,0 +1,102 @@
+{
+  "tile_size": [
+    64,
+    32
+  ],
+  "floors": [
+    {
+      "file": "floor_concrete_a.png",
+      "solid": false
+    },
+    {
+      "file": "floor_concrete_b.png",
+      "solid": false
+    },
+    {
+      "file": "floor_paving.png",
+      "solid": false
+    },
+    {
+      "file": "floor_wet.png",
+      "solid": false
+    },
+    {
+      "file": "floor_neon.png",
+      "solid": false
+    },
+    {
+      "file": "floor_drain.png",
+      "solid": false
+    }
+  ],
+  "walls": [
+    {
+      "file": "wall_block.png",
+      "solid": true
+    },
+    {
+      "file": "wall_neon.png",
+      "solid": true
+    },
+    {
+      "file": "wall_window.png",
+      "solid": true
+    },
+    {
+      "file": "wall_tall.png",
+      "solid": true
+    }
+  ],
+  "props": [
+    {
+      "file": "prop_crate.png",
+      "solid": true,
+      "radius": 14
+    },
+    {
+      "file": "prop_barrel.png",
+      "solid": true,
+      "radius": 10
+    },
+    {
+      "file": "prop_table.png",
+      "solid": true,
+      "radius": 18
+    },
+    {
+      "file": "prop_vending.png",
+      "solid": true,
+      "radius": 12
+    },
+    {
+      "file": "prop_neon_sign.png",
+      "solid": false,
+      "radius": 0
+    },
+    {
+      "file": "prop_trash.png",
+      "solid": true,
+      "radius": 9
+    }
+  ],
+  "palette": {
+    "void": "#07080F",
+    "bg_dark": "#0A0C16",
+    "navy": "#141A2E",
+    "wall_dark": "#1B2033",
+    "wall_mid": "#262C42",
+    "wall_light": "#333B57",
+    "purple": "#3B2063",
+    "purple_deep": "#241238",
+    "magenta": "#FF2E97",
+    "pink_soft": "#FF79C0",
+    "cyan": "#22E0FF",
+    "cyan_dim": "#128FA6",
+    "blue": "#3B6BFF",
+    "orange": "#FF8A3D",
+    "amber": "#FFC46B",
+    "gray": "#2B2B33",
+    "gray_light": "#4A4A58",
+    "white": "#E8F2FF"
+  }
+}

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_gqw8p"]
+
+[resource]
+script = ExtResource("1_gqw8p")
+id = &"katana"
+display_name = "Katana"
+damage = 3
+knockback = 160.0
+reach = 42.0
+sound_path = "res://assets/audio/sfx/katana.wav"
+sprite_path = "res://assets/weapons/katana.png"
+muzzle_offset = 27.0
+fire_rate = 1.8
