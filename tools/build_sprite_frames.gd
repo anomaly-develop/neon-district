@@ -23,6 +23,10 @@ const SPEEDS := {
 	"idle": 3.0,
 	"walk": 9.0,
 	"death": 7.0,
+	"shoot": 14.0,
+	"melee": 12.0,
+	"hurt": 10.0,
+	"reload": 4.0,
 }
 
 
