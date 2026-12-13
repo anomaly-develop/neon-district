@@ -17,6 +17,10 @@ Windows may show a SmartScreen warning because the executable is not code
 signed. Choose "More info" -> "Run anyway", or build from source with Godot
 4.7.2 using the included project.
 
+To run from source instead of the executable, open the project folder in
+Godot 4.7.2, or double-click PLAY.bat — it finds a Godot executable on PATH,
+via winget, or as a local copy and launches the project for you.
+
 
 CONTROLS
 --------
