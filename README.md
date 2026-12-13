@@ -151,6 +151,8 @@ under `D:/tmp/opencode/shots/`.
 
 - [Technical architecture](documentation/technical-architecture.md)
 - [Asset specification](documentation/asset-spec.md)
+- [Tools index](documentation/tools.md)
+- [Testing guide](documentation/testing.md)
 - Phase reports:
   - [01 — isometric foundation](documentation/phase-01-report.md): grid, collision,
     depth sorting, movement, camera, and the debug arena.
