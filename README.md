@@ -77,6 +77,7 @@ python tools/generate_placeholder_art.py    # tiles and props
 python tools/generate_character_art.py      # six character sheets
 python tools/generate_combat_assets.py      # weapon sprites, weapon/impact audio, effects
 python tools/generate_audio_extras.py       # music, ambience, footsteps, UI, alert
+python tools/generate_vfx_assets.py         # glow and vignette effect textures
 python tools/generate_icon.py               # application icon
 ```
 
