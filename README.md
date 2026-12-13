@@ -119,6 +119,15 @@ Logic benchmark (not a frame-rate claim):
 godot --headless --path . res://tools/benchmark.tscn --quit-after 1200
 ```
 
+Visual capture (windowed; headless has no renderer):
+
+```
+godot --path . res://tools/capture.tscn --quit-after 1200
+```
+
+Walks menu → mission → combat → pause → results and writes a PNG per state
+under `D:/tmp/opencode/shots/`.
+
 ## Documentation
 
 - [Technical architecture](documentation/technical-architecture.md)
