@@ -63,6 +63,7 @@ var _wait_left := 0.0
 var _knockback := Vector2.ZERO
 var _separation := Vector2.ZERO
 var _separation_left := 0.0
+var _action_left := 0.0
 var _alert_voice: AudioStreamPlayer
 
 
@@ -268,6 +269,10 @@ func _tick_attack(delta: float) -> void:
 		return
 
 	_handler.try_attack(facing)
+	if _handler.has_weapon() and _handler.data.is_firearm():
+		_play_action(&"shoot", 0.12)
+	else:
+		_play_action(&"melee", 0.14)
 	if data.retreats and distance < data.preferred_distance * 0.75:
 		_move_toward_point(global_position - facing * 60.0, data.move_speed, delta)
 
@@ -345,14 +350,30 @@ func _face(target: Vector2) -> void:
 
 
 func _animate() -> void:
+	# Aim is applied before the action early-return: an enemy must keep tracking
+	# the player with its weapon while it is mid-shot or mid-swing.
+	var pivot: Node2D = $WeaponPivot
+	pivot.rotation = facing.angle()
+	$WeaponPivot/WeaponVisual.scale.y = -1.0 if facing.x < 0.0 else 1.0
+	if _action_left > 0.0:
+		_action_left -= get_physics_process_delta_time()
+		_sprite.flip_h = facing.x < 0.0
+		return
 	var moving := velocity.length() > 8.0
 	var wanted := &"walk" if moving else &"idle"
 	if _sprite.animation != wanted:
 		_sprite.play(wanted)
 	_sprite.flip_h = facing.x < 0.0
-	var pivot: Node2D = $WeaponPivot
-	pivot.rotation = facing.angle()
-	$WeaponPivot/WeaponVisual.scale.y = -1.0 if facing.x < 0.0 else 1.0
+
+
+## One-shot action animation, guarded on the frame resource so a missing clip is
+## silent rather than a runtime error.
+func _play_action(anim: StringName, duration: float) -> void:
+	if _sprite.sprite_frames == null or not _sprite.sprite_frames.has_animation(anim):
+		return
+	_action_left = duration
+	_sprite.play(anim)
+	_sprite.flip_h = facing.x < 0.0
 
 
 # ---------------------------------------------------------------------------
@@ -364,6 +385,7 @@ func take_damage(amount: int, source_position := Vector2.ZERO, force := 0.0, wea
 		return false
 	health -= amount
 	Events.enemy_damaged.emit(self, amount, weapon_id)
+	_play_action(&"hurt", 0.16)
 	if source_position != Vector2.ZERO:
 		var away := (global_position - source_position).normalized()
 		_knockback = away * (force / maxf(0.25, data.knockback_resistance))
