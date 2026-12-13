@@ -1,6 +1,6 @@
 """
 NEON DISTRICT - character sprite generator
-===========================================
+==========================================
 
 WHY THIS SCRIPT EXISTS
 ----------------------
@@ -14,11 +14,15 @@ Every frame is 24x40 with the feet at (12, 38). AnimatedSprite2D is offset by
 (0, -18) so the feet sit on the node origin, which is the cell centre the
 movement code works with. Same idea as the tileset: no per-frame tweaking.
 
-SHEET LAYOUT (single row, 9 frames)
------------------------------------
+SHEET LAYOUT (single row, 15 frames)
+------------------------------------
     0-1   idle      loop
     2-5   walk      loop
     6-8   death     play once
+    9-10  shoot     play once
+    11-12 melee     play once
+    13    hurt      play once
+    14    reload    play once
 
 `characters_manifest.json` records this layout; tools/build_sprite_frames.gd
 reads it instead of hard-coding the numbers a second time.
@@ -115,8 +119,12 @@ ANIMATIONS = {
     "idle": {"start": 0, "count": 2, "loop": True},
     "walk": {"start": 2, "count": 4, "loop": True},
     "death": {"start": 6, "count": 3, "loop": False},
+    "shoot": {"start": 9, "count": 2, "loop": False},
+    "melee": {"start": 11, "count": 2, "loop": False},
+    "hurt": {"start": 13, "count": 1, "loop": False},
+    "reload": {"start": 14, "count": 1, "loop": False},
 }
-FRAME_COUNT = 9
+FRAME_COUNT = 15
 
 
 def box(draw: ImageDraw.ImageDraw, x0: int, y0: int, x1: int, y1: int, colour) -> None:
@@ -126,10 +134,19 @@ def box(draw: ImageDraw.ImageDraw, x0: int, y0: int, x1: int, y1: int, colour) -
     draw.rectangle([x0, y0, x1, y1], fill=colour)
 
 
-def draw_standing(img: Image.Image, pal: dict, bob: int, split: int) -> None:
-    """Upright character. `split` swings the legs for the walk cycle."""
+def draw_standing(
+    img: Image.Image,
+    pal: dict,
+    bob: int,
+    split: int,
+    arm: str = "idle",
+    lean: int = 0,
+) -> None:
+    """Upright character. `split` swings the legs, `arm` poses the weapon arm,
+    `lean` shifts the torso for recoil and hit reactions."""
     draw = ImageDraw.Draw(img)
     top = 3 + bob
+    lx = lean
 
     # legs first so the torso overlaps them
     left_x, right_x = 8 - split, 12 + split
@@ -140,20 +157,32 @@ def draw_standing(img: Image.Image, pal: dict, bob: int, split: int) -> None:
         box(draw, x + 1, 32 + bob, x + 2, FEET_Y - 2, pal["boots"])
 
     # torso: outline then inset fill, with a lighter chest panel
-    box(draw, 6, 11 + top - 3, 17, 25 + bob, pal["outline"])
-    box(draw, 7, 12 + top - 3, 16, 24 + bob, pal["jacket"])
-    box(draw, 9, 13 + top - 3, 14, 21 + bob, pal["jacket_hi"])
-    box(draw, 8, 22 + bob, 15, 23 + bob, pal["accent"])
+    box(draw, 6 + lx, 11 + top - 3, 17 + lx, 25 + bob, pal["outline"])
+    box(draw, 7 + lx, 12 + top - 3, 16 + lx, 24 + bob, pal["jacket"])
+    box(draw, 9 + lx, 13 + top - 3, 14 + lx, 21 + bob, pal["jacket_hi"])
+    box(draw, 8 + lx, 22 + bob, 15 + lx, 23 + bob, pal["accent"])
 
-    # arms
-    box(draw, 4, 13 + top - 3, 6, 22 + bob, pal["outline"])
-    box(draw, 17, 13 + top - 3, 19, 22 + bob, pal["outline"])
+    if arm == "aim":
+        # Weapon arm extended toward the aim direction, hand at the far end.
+        box(draw, 15 + lx, 14 + top - 3, 21 + lx, 16 + top - 3, pal["outline"])
+        box(draw, 16 + lx, 15 + top - 3, 20 + lx, 15 + top - 3, pal["skin"])
+    elif arm == "swing":
+        # Arm raised across the body: the wind-up and follow-through of a swing.
+        box(draw, 14 + lx, 8 + top - 3, 20 + lx, 11 + top - 3, pal["outline"])
+        box(draw, 15 + lx, 9 + top - 3, 19 + lx, 10 + top - 3, pal["skin"])
+    elif arm == "low":
+        # Both arms tucked in: reloading, or clutching a wound.
+        box(draw, 6 + lx, 15 + top - 3, 8 + lx, 23 + bob, pal["outline"])
+        box(draw, 15 + lx, 15 + top - 3, 17 + lx, 23 + bob, pal["outline"])
+    else:
+        box(draw, 4 + lx, 13 + top - 3, 6 + lx, 22 + bob, pal["outline"])
+        box(draw, 17 + lx, 13 + top - 3, 19 + lx, 22 + bob, pal["outline"])
 
     # head + visor
-    box(draw, 8, top, 15, top + 8, pal["outline"])
-    box(draw, 9, top + 1, 14, top + 7, pal["skin"])
-    box(draw, 9, top, 14, top + 1, pal["hair"])
-    box(draw, 9, top + 3, 14, top + 4, pal["visor"])
+    box(draw, 8 + lx, top, 15 + lx, top + 8, pal["outline"])
+    box(draw, 9 + lx, top + 1, 14 + lx, top + 7, pal["skin"])
+    box(draw, 9 + lx, top, 14 + lx, top + 1, pal["hair"])
+    box(draw, 9 + lx, top + 3, 14 + lx, top + 4, pal["visor"])
 
 
 def draw_death(img: Image.Image, pal: dict, stage: int) -> None:
@@ -185,13 +214,25 @@ def draw_death(img: Image.Image, pal: dict, stage: int) -> None:
     img.alpha_composite(layer)
 
 
-POSES = [
-    ("idle", 0, 0),
-    ("idle", 1, 0),
-    ("walk", 0, -2),
-    ("walk", 0, 0),
-    ("walk", 0, 2),
-    ("walk", 0, 0),
+# frames 0-5: idle and walk
+STANDING_POSES = [
+    {"arm": "idle", "bob": 0, "split": 0},
+    {"arm": "idle", "bob": 1, "split": 0},
+    {"arm": "idle", "bob": 0, "split": -2},
+    {"arm": "idle", "bob": 0, "split": 0},
+    {"arm": "idle", "bob": 0, "split": 2},
+    {"arm": "idle", "bob": 0, "split": 0},
+]
+
+# frames 9-14: shoot, shoot recoil, melee wind-up, melee follow-through,
+# hurt, reload
+EXTRA_POSES = [
+    {"arm": "aim", "bob": 0, "split": 0},
+    {"arm": "aim", "bob": 0, "split": 0, "lean": -1},
+    {"arm": "swing", "bob": 0, "split": 1},
+    {"arm": "swing", "bob": 0, "split": -1, "lean": 1},
+    {"arm": "low", "bob": 0, "split": 0, "lean": 2},
+    {"arm": "low", "bob": 1, "split": 0},
 ]
 
 
@@ -200,19 +241,26 @@ def render_character(name: str, spec: dict) -> Image.Image:
     pal.update(spec.get("palette", {}))
     sheet = Image.new("RGBA", (FRAME_W * FRAME_COUNT, FRAME_H), (0, 0, 0, 0))
 
-    for index, (kind, bob, split) in enumerate(POSES):
+    for index, pose in enumerate(STANDING_POSES):
         frame = Image.new("RGBA", (FRAME_W, FRAME_H), (0, 0, 0, 0))
-        if kind == "idle":
-            # breathing: one pixel of vertical travel
-            draw_standing(frame, pal, bob, 0)
-        else:
-            draw_standing(frame, pal, 0, split)
+        draw_standing(
+            frame, pal, pose.get("bob", 0), pose.get("split", 0),
+            pose.get("arm", "idle"), pose.get("lean", 0),
+        )
         sheet.alpha_composite(frame, (index * FRAME_W, 0))
 
     for stage in range(3):
         frame = Image.new("RGBA", (FRAME_W, FRAME_H), (0, 0, 0, 0))
         draw_death(frame, pal, stage)
         sheet.alpha_composite(frame, ((6 + stage) * FRAME_W, 0))
+
+    for offset, pose in enumerate(EXTRA_POSES):
+        frame = Image.new("RGBA", (FRAME_W, FRAME_H), (0, 0, 0, 0))
+        draw_standing(
+            frame, pal, pose.get("bob", 0), pose.get("split", 0),
+            pose.get("arm", "idle"), pose.get("lean", 0),
+        )
+        sheet.alpha_composite(frame, ((9 + offset) * FRAME_W, 0))
 
     out_dir = CHAR_DIR / name
     out_dir.mkdir(parents=True, exist_ok=True)
