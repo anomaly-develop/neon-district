@@ -30,6 +30,10 @@ copy) and launches the project for you.
 `scenes/main/main.tscn` boots the game root: title screen → mission briefing →
 NEON MARKET.
 
+`scenes/levels/iso_test_arena.tscn` is the Phase 1 debug arena: a small ASCII
+map with a live overlay (player/mouse cell, iso parity error, tile counts).
+**F1** toggles the overlay, **Esc** quits.
+
 | Input | Action |
 | --- | --- |
 | WASD / arrows | move (screen-space, normalised diagonals) |
