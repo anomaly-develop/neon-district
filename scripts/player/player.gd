@@ -44,6 +44,7 @@ var _invulnerable := 0.0
 var _knockback := Vector2.ZERO
 var _move_velocity := Vector2.ZERO
 var _footstep_left := 0.0
+var _action_left := 0.0
 var _facing_left := false
 
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -79,7 +80,7 @@ func _physics_process(delta: float) -> void:
 	_apply_movement(delta)
 	_handle_combat()
 	weapon_handler.tick(delta)
-	_animate()
+	_animate(delta)
 
 
 ## Input -> WeaponHandler. All combat rules live in the handler, so an enemy can
@@ -87,11 +88,15 @@ func _physics_process(delta: float) -> void:
 func _handle_combat() -> void:
 	var aim := aim_direction()
 	if Input.is_action_pressed("fire"):
-		weapon_handler.try_attack(aim)
+		if weapon_handler.try_attack(aim):
+			var holding_gun := weapon_handler.data != null and weapon_handler.data.is_firearm()
+			play_action(&"shoot" if holding_gun else &"melee", 0.12)
 	if Input.is_action_just_pressed("melee"):
-		weapon_handler.punch(aim)
+		if weapon_handler.punch(aim):
+			play_action(&"melee", 0.14)
 	if Input.is_action_just_pressed("reload"):
-		weapon_handler.start_reload()
+		if weapon_handler.start_reload():
+			play_action(&"reload", 0.35)
 	if Input.is_action_just_pressed("drop_weapon"):
 		weapon_handler.drop_current(aim)
 	if Input.is_action_just_pressed("alt_fire"):
@@ -150,13 +155,28 @@ func _update_weapon_rotation() -> void:
 		sprite.flip_h = _facing_left
 
 
-func _animate() -> void:
+func _animate(delta: float) -> void:
 	if is_dead:
+		return
+	if _action_left > 0.0:
+		_action_left -= delta
 		return
 	var moving := velocity.length() > 5.0
 	var wanted := &"walk" if moving else &"idle"
 	if sprite.animation != wanted:
 		sprite.play(wanted)
+
+
+## Plays a one-shot action animation and blocks the idle/walk switch until it
+## finishes. Guarded on the frame resource so a missing animation degrades to no
+## animation instead of a runtime error.
+func play_action(anim: StringName, duration: float) -> void:
+	if is_dead or sprite.sprite_frames == null:
+		return
+	if not sprite.sprite_frames.has_animation(anim):
+		return
+	_action_left = duration
+	sprite.play(anim)
 
 
 # ---------------------------------------------------------------------------
@@ -175,6 +195,7 @@ func take_damage(
 		return false
 	health = maxi(0, health - amount)
 	_invulnerable = invulnerable_time
+	play_action(&"hurt", 0.18)
 	if source_position != Vector2.ZERO:
 		var away := (global_position - source_position).normalized()
 		_knockback = away * (force if force > 0.0 else 240.0)
@@ -237,6 +258,8 @@ func _die() -> void:
 func _on_animation_finished() -> void:
 	if is_dead:
 		sprite.pause()  # hold the last death frame
+		return
+	_action_left = 0.0
 
 
 # ---------------------------------------------------------------------------
