@@ -25,6 +25,26 @@
           "start": 6,
           "count": 3,
           "loop": false
+        },
+        "shoot": {
+          "start": 9,
+          "count": 2,
+          "loop": false
+        },
+        "melee": {
+          "start": 11,
+          "count": 2,
+          "loop": false
+        },
+        "hurt": {
+          "start": 13,
+          "count": 1,
+          "loop": false
+        },
+        "reload": {
+          "start": 14,
+          "count": 1,
+          "loop": false
         }
       }
     },
@@ -52,6 +72,26 @@
         "death": {
           "start": 6,
           "count": 3,
+          "loop": false
+        },
+        "shoot": {
+          "start": 9,
+          "count": 2,
+          "loop": false
+        },
+        "melee": {
+          "start": 11,
+          "count": 2,
+          "loop": false
+        },
+        "hurt": {
+          "start": 13,
+          "count": 1,
+          "loop": false
+        },
+        "reload": {
+          "start": 14,
+          "count": 1,
           "loop": false
         }
       }
@@ -81,6 +121,26 @@
           "start": 6,
           "count": 3,
           "loop": false
+        },
+        "shoot": {
+          "start": 9,
+          "count": 2,
+          "loop": false
+        },
+        "melee": {
+          "start": 11,
+          "count": 2,
+          "loop": false
+        },
+        "hurt": {
+          "start": 13,
+          "count": 1,
+          "loop": false
+        },
+        "reload": {
+          "start": 14,
+          "count": 1,
+          "loop": false
         }
       }
     },
@@ -108,6 +168,26 @@
         "death": {
           "start": 6,
           "count": 3,
+          "loop": false
+        },
+        "shoot": {
+          "start": 9,
+          "count": 2,
+          "loop": false
+        },
+        "melee": {
+          "start": 11,
+          "count": 2,
+          "loop": false
+        },
+        "hurt": {
+          "start": 13,
+          "count": 1,
+          "loop": false
+        },
+        "reload": {
+          "start": 14,
+          "count": 1,
           "loop": false
         }
       }
@@ -137,6 +217,26 @@
           "start": 6,
           "count": 3,
           "loop": false
+        },
+        "shoot": {
+          "start": 9,
+          "count": 2,
+          "loop": false
+        },
+        "melee": {
+          "start": 11,
+          "count": 2,
+          "loop": false
+        },
+        "hurt": {
+          "start": 13,
+          "count": 1,
+          "loop": false
+        },
+        "reload": {
+          "start": 14,
+          "count": 1,
+          "loop": false
         }
       }
     },
@@ -164,6 +264,26 @@
         "death": {
           "start": 6,
           "count": 3,
+          "loop": false
+        },
+        "shoot": {
+          "start": 9,
+          "count": 2,
+          "loop": false
+        },
+        "melee": {
+          "start": 11,
+          "count": 2,
+          "loop": false
+        },
+        "hurt": {
+          "start": 13,
+          "count": 1,
+          "loop": false
+        },
+        "reload": {
+          "start": 14,
+          "count": 1,
           "loop": false
         }
       }
