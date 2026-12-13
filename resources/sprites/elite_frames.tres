@@ -16,25 +16,49 @@ region = Rect2(192, 0, 24, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bcry1"]
 atlas = ExtResource("1_fli4x")
-region = Rect2(0, 0, 24, 40)
+region = Rect2(312, 0, 24, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hfhg0"]
 atlas = ExtResource("1_fli4x")
-region = Rect2(24, 0, 24, 40)
+region = Rect2(0, 0, 24, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_raer7"]
 atlas = ExtResource("1_fli4x")
-region = Rect2(48, 0, 24, 40)
+region = Rect2(24, 0, 24, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vu15c"]
 atlas = ExtResource("1_fli4x")
-region = Rect2(72, 0, 24, 40)
+region = Rect2(264, 0, 24, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d2mev"]
 atlas = ExtResource("1_fli4x")
-region = Rect2(96, 0, 24, 40)
+region = Rect2(288, 0, 24, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b1yvc"]
+atlas = ExtResource("1_fli4x")
+region = Rect2(336, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glp8l"]
+atlas = ExtResource("1_fli4x")
+region = Rect2(216, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggmwy"]
+atlas = ExtResource("1_fli4x")
+region = Rect2(240, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxr3g"]
+atlas = ExtResource("1_fli4x")
+region = Rect2(48, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jyeb"]
+atlas = ExtResource("1_fli4x")
+region = Rect2(72, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tl4o"]
+atlas = ExtResource("1_fli4x")
+region = Rect2(96, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5q6ej"]
 atlas = ExtResource("1_fli4x")
 region = Rect2(120, 0, 24, 40)
 
@@ -57,9 +81,17 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bcry1")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 10.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hfhg0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_raer7")
 }],
 "loop": 1,
 "name": &"idle",
@@ -67,16 +99,46 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_raer7")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_vu15c")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d2mev")
+}],
+"loop": 0,
+"name": &"melee",
+"speed": 12.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_b1yvc")
+}],
+"loop": 0,
+"name": &"reload",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glp8l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ggmwy")
+}],
+"loop": 0,
+"name": &"shoot",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxr3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jyeb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tl4o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5q6ej")
 }],
 "loop": 1,
 "name": &"walk",
