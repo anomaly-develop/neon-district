@@ -93,6 +93,10 @@ const PROP_DEFS := {
 
 const DEFAULT_FLOOR := "floor_paving"
 
+## Loaded by path rather than by class_name so the level does not depend on the
+## global class cache being current (a stale cache would be a parse error).
+const NEON_FLICKER := preload("res://scripts/effects/neon_flicker.gd")
+
 @export var ascii_rows: PackedStringArray = PackedStringArray()
 @export var floor_layer: TileMapLayer
 @export var wall_layer: TileMapLayer
@@ -341,10 +345,10 @@ func _spawn_prop(kind: String, cell: Vector2i) -> void:
 	# Neon signs light their own pool of street. One light per sign is cheap and
 	# gives the level its colour without hand-placing lights in every scene.
 	if kind == "sign":
-		var light := PointLight2D.new()
+		var light = NEON_FLICKER.new()
 		light.texture = load("res://assets/effects/light_radial.png")
 		light.color = Color(1.0, 0.35, 0.75)
-		light.energy = 1.15
+		light.base_energy = 1.15
 		light.texture_scale = 2.6
 		light.position = Vector2(0, -14)
 		body.add_child(light)
