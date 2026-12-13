@@ -7,6 +7,17 @@ arcade cabinet.
 Current state: **263 automated checks, 0 failures**, clean boot. The Windows
 executable is configured but **not built** — see [Release status](#release-status).
 
+## Contents
+
+- [Play it](#play-it)
+- [Systems](#systems)
+- [Project layout](#project-layout)
+- [Asset pipeline](#asset-pipeline)
+- [Tests](#tests)
+- [Documentation](#documentation)
+- [Release status](#release-status)
+- [Known limitations](#known-limitations)
+
 ## Play it
 
 ```
