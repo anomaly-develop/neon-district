@@ -66,8 +66,10 @@ documentation/     architecture, asset spec, phase reports 01-10
 release/           README.txt, LICENSES.txt, export target (exe pending)
 resources/         TileSet, weapon/enemy/score resources, sprite frames, bus layout
 scenes/            main, levels, player, enemies, weapons, projectiles, effects, ui
-scripts/           core, player, weapons, combat, enemy, levels, world, effects, ui, scoring
-tools/             asset generators, resource builders, smoke test, benchmark
+scripts/           combat, core, effects, enemy, environment, levels, main,
+                   managers, player, scoring, ui, weapons, world
+tools/             asset generators (Python), resource builders (GDScript),
+                   setup_project, smoke test, benchmark, capture harness
 ```
 
 ## Asset pipeline
