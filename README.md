@@ -13,6 +13,9 @@ executable is configured but **not built** — see [Release status](#release-sta
 godot --path .
 ```
 
+On Windows, `PLAY.bat` finds a Godot 4.7.2 executable (PATH, winget, or a local
+copy) and launches the project for you.
+
 `scenes/main/main.tscn` boots the game root: title screen → mission briefing →
 NEON MARKET.
 
