@@ -151,12 +151,27 @@ under `D:/tmp/opencode/shots/`.
 
 - [Technical architecture](documentation/technical-architecture.md)
 - [Asset specification](documentation/asset-spec.md)
-- Phase reports: [01](documentation/phase-01-report.md) ·
-  [02](documentation/phase-02-report.md) · [03](documentation/phase-03-report.md) ·
-  [04](documentation/phase-04-report.md) · [05](documentation/phase-05-report.md) ·
-  [06](documentation/phase-06-report.md) · [07](documentation/phase-07-report.md) ·
-  [08](documentation/phase-08-report.md) · [09](documentation/phase-09-report.md) ·
-  [10](documentation/phase-10-report.md)
+- Phase reports:
+  - [01 — isometric foundation](documentation/phase-01-report.md): grid, collision,
+    depth sorting, movement, camera, and the debug arena.
+  - [02 — Player controller](documentation/phase-02-report.md): isometric
+    movement, mouse aim, health, death, and animation.
+  - [03 — Combat system](documentation/phase-03-report.md): 10 weapons, shared
+    `WeaponHandler`, pickups, throw, reload, hitscan, and melee sweep.
+  - [04 — Enemy AI](documentation/phase-04-report.md): five archetypes,
+    nine-state FSM, vision/hearing, patrols, and wall-respecting navigation.
+  - [05 — Level design: NEON MARKET](documentation/phase-05-report.md): ASCII
+    28×18 mission, spawns, doors, exit, and fail/complete loop.
+  - [06 — Art and visual effects](documentation/phase-06-report.md): generated
+    character sheets, weapon sprites, rain, flashes, sparks, and night grade.
+  - [07 — Arcade scoring](documentation/phase-07-report.md): kills, combos,
+    multi-kills, bonuses, ranks, results, and persistent high scores.
+  - [08 — Polish, balancing, QA](documentation/phase-08-report.md): movement
+    ramp, knockback, damage feedback, weapon balance, and 263 smoke checks.
+  - [09 — UI/UX and audio](documentation/phase-09-report.md): title, briefing,
+    pause, settings, credits, results, and readable HUD.
+  - [10 — Optimisation and release](documentation/phase-10-report.md): hot-path
+    audit, Windows export preset, and remaining manual build steps.
 
 ## Release status
 
