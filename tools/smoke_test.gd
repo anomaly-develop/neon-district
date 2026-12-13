@@ -318,10 +318,12 @@ func _check_player() -> void:
 
 	var sprite: AnimatedSprite2D = player.get_node("Sprite")
 	var frames: SpriteFrames = sprite.sprite_frames
-	for anim in ["idle", "walk", "death"]:
+	for anim in ["idle", "walk", "death", "shoot", "melee", "hurt", "reload"]:
 		var has_frames := frames != null and frames.has_animation(anim) and frames.get_frame_count(anim) > 0
 		_expect(has_frames, "animation '%s' has frames" % anim)
 	_expect(frames != null and not frames.get_animation_loop(&"death"), "death animation does not loop")
+	_expect(frames != null and not frames.get_animation_loop(&"shoot"), "shoot animation is a one-shot")
+	_expect(frames != null and frames.get_frame_count(&"walk") == 4, "walk cycle has 4 frames (%d)" % frames.get_frame_count(&"walk"))
 
 	var start: Vector2 = player.global_position
 	Input.action_press("move_right")
