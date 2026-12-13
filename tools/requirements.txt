@@ -1,0 +1,3 @@
+# Python deps for the image generators under tools/.
+# generate_audio_extras.py is stdlib-only and does not need these.
+Pillow>=10.0
