@@ -61,9 +61,10 @@ Reach the exit to finish. Two or three hits kill you; one good swing kills them.
 - **Mission** — ASCII-authored 28×18 level: 209 walls, 272 floor/prop cells,
   7 enemies, 6 weapons, 2 doors, 1 exit. Doors gate progression and rebuild the
   navigation grid when opened.
-- **Presentation** — night colour grade, neon sign lights, camera-following rain,
-  muzzle flashes, impact sparks, blood, recoil-scaled screen shake, generated
-  music and ambience.
+- **Presentation** — night colour grade, neon sign lights with `NeonFlicker`
+  (dual-sine wobble, per-light phase), screen vignette and soft glow pools from
+  generated VFX textures, camera-following rain, muzzle flashes, impact sparks,
+  blood, recoil-scaled screen shake, generated music and ambience.
 - **Scoring** — kills, melee and multi-kill bonuses, combo multiplier, time,
   accuracy and no-damage bonuses, D→S ranks, top-five persistence.
 - **UI** — title screen, briefing, HUD, pause, settings, credits, animated
