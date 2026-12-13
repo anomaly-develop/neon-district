@@ -75,7 +75,10 @@ tools/             asset generators (Python), resource builders (GDScript),
 ## Asset pipeline
 
 All art and audio is generated, so nothing depends on an external pack and every
-asset can be rebuilt from source:
+asset can be rebuilt from source.
+
+The image generators need Pillow (`pip install -r tools/requirements.txt`);
+`generate_audio_extras.py` is stdlib-only:
 
 ```
 python tools/generate_placeholder_art.py    # tiles and props
